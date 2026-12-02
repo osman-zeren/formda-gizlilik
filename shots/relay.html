@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>relay</title><p id="s">Görsel aktarılıyor…</p>
-<script>
-// Geçici: header görselini App Store Connect sayfasına aktarır, sonra kapanır.
-(async()=>{const b=await (await fetch('header.png')).blob();
-window.opener.postMessage({kind:'formdaHeader',file:{name:'formda-header.png',blob:b}},'https://appstoreconnect.apple.com');
-document.getElementById('s').textContent='Tamam';setTimeout(()=>window.close(),500);})();
-</script>
