@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><p id="s">Görseller aktarılıyor…</p>
+<script>
+// Geçici: App Store Connect sayfasına ekran görüntülerini aktarır, sonra kapanır.
+const sets={"iphone-6.3":["1-bugun","2-su","3-mutfak","4-tarif","5-hareket","6-ilerleme"],
+"duo-kapali":["1-bugun","2-su","3-mutfak","4-tarif","5-hareket","6-ilerleme"],
+"duo-acik":["1-bugun","2-su","3-mutfak","4-hareket","5-ilerleme"],
+"ipad":["1-bugun","2-su","3-mutfak","4-hareket","5-ilerleme"]};
+(async()=>{const out={};for(const [k,ns] of Object.entries(sets)){out[k]=[];for(const n of ns){const b=await (await fetch(k+'/'+n+'.png')).blob();out[k].push({name:'formda-'+k+'-'+n+'.png',blob:b});}}
+window.opener.postMessage({kind:'formdaShots',sets:out},'https://appstoreconnect.apple.com');document.getElementById('s').textContent='Tamam';setTimeout(()=>window.close(),500);})();
+</script>
